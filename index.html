@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Invitación - Mi Primer Añito</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-soft: #e0007b;
+            --dorado: #b8860b;
+            --beige-fondo: #fff9e6;
+            --blanco: #ffffff;
+            --verde-wa: #25d366;
+            --crema-boton: #fcf4d4;
+        }
+
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; touch-action: manipulation; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--beige-fondo);
+            color: #444; overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #pantalla-bienvenida {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--beige-fondo);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10000; text-align: center;
+            cursor: pointer;
+        }
+
+        .btn-abrir {
+            padding: 18px 45px; font-size: 1.1rem; border-radius: 50px;
+            border: 2px solid var(--dorado); background: var(--crema-boton);
+            color: var(--dorado); font-weight: bold; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); text-transform: uppercase;
+        }
+
+        #contenido-invitacion { display: none; width: 100%; }
+
+        section { position: relative; width: 100%; padding: 25px 0; text-align: center; background: var(--blanco); }
+        .bg-beige { background: var(--beige-fondo); }
+
+        .name { font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--rosa-soft); margin: 5px 0; }
+        .sub { font-weight: bold; color: var(--dorado); letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.8rem; }
+
+        .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 10px 15px; }
+        .gallery img { 
+            width: 100%; height: 100%; border: 4px solid white; border-radius: 12px; 
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1); object-fit: cover; background: #eee;
+        }
+        .img-featured { grid-column: span 6; aspect-ratio: 16 / 9; }
+        .img-half { grid-column: span 3; aspect-ratio: 1 / 1; }
+        .img-third { grid-column: span 2; aspect-ratio: 1 / 1; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 85%; max-width: 310px; padding: 16px; margin: 8px 0;
+            border-radius: 50px; text-decoration: none; font-weight: bold;
+            font-size: 0.85rem; color: white; line-height: 1.2;
+        }
+        .btn-maps { background: var(--crema-boton); color: var(--dorado); border: 1px solid var(--dorado); }
+        .btn-whatsapp { background: var(--verde-wa); }
+
+        .countdown { margin: 15px auto; padding: 15px; max-width: 250px; border-radius: 20px; background: #fffdf0; border: 1px solid #eee; }
+        .deadline { color: var(--rosa-soft); font-weight: bold; margin-bottom: 15px; font-size: 0.9rem; }
+        .clarification { font-size: 0.75rem; color: #777; margin-top: 10px; padding: 0 20px; }
+    </style>
+</head>
+<body>
+
+<audio id="musica" loop preload="auto">
+    <source src="https://www.dropbox.com/scl/fi/pwdgmd0c9l4rwuryi9v99/Ed-Sheeran-photograph-sub-espa-ol.mp3?rlkey=pj2a8jcpuh7q9claqxmz7i19z&st=ijo0vsll&dl=1" type="audio/mpeg">
+</audio>
+
+<div id="pantalla-bienvenida" ontouchend="abrir()" onclick="abrir()">
+    <div style="font-size: 3rem; margin-bottom: 10px;">🦄</div>
+    <div class="sub">Invitación Especial</div>
+    <h1 class="name">[Nombre de la Bebé]</h1>
+    <div class="btn-abrir">TOCA PARA ENTRAR 🎵</div>
+</div>
+
+<div id="contenido-invitacion">
+    <section class="bg-beige">
+        <div class="sub">Mi Primer Añito</div>
+        <h1 class="name">[Nombre de la Bebé]</h1>
+    </section>
+
+    <!-- GALERÍA 1 -->
+    <section style="padding-top: 0;">
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba" class="img-featured">
+            <img src="https://images.unsplash.com/photo-1602305545532-6807e3243265" class="img-half">
+            <img src="https://images.unsplash.com/photo-1544126592-807daa215a75" class="img-half">
+        </div>
+    </section>
+
+    <section class="bg-beige">
+        <h2 class="sub">¿Cuándo y Dónde?</h2>
+        <p>📅 <b>Sábado 13 de Junio</b><br>🕒 <b>15:00 a 19:00 hs</b></p>
+        <p>📍 <b>[Nombre del Salón]</b><br><small>[Dirección del Evento]</small></p>
+        <a href="https://www.google.com/maps" target="_blank" class="btn btn-maps">📍 CÓMO LLEGAR AL SALÓN</a>
+    </section>
+
+    <!-- GALERÍA 2 -->
+    <section>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1522778147729-942824d27172" class="img-half">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9" class="img-half">
+            <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4" class="img-third">
+            <img src="https://images.unsplash.com/photo-1510154221590-ff63e90a136f" class="img-third">
+            <img src="https://images.unsplash.com/photo-1515488764276-beab7607c1e6" class="img-third">
+        </div>
+    </section>
+
+    <section class="bg-beige">
+        <div class="countdown">
+            <div id="timer" style="font-weight: bold; color: var(--dorado);">...</div>
+        </div>
+        <h2 class="sub">Confirmación</h2>
+        <div class="deadline">Confirmar antes del 01/06</div>
+        
+        <a href="https://wa.me/TUNUMERO?text=Hola!%20Confirmo%20asistencia.%20Adultos:%20[]%20Niños:%20[]" class="btn btn-whatsapp">CONFIRMAR ASISTENCIA</a>
+        
+        <p class="clarification">*(Niños de 0 a 10 años, Adultos de 11 años en adelante)</p>
+    </section>
+
+    <!-- GALERÍA 3 (COMPLETADA CON LAS 3 FOTOS FALTANTES) -->
+    <section>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea" class="img-half">
+            <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92" class="img-half">
+            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176" class="img-featured">
+        </div>
+        <p class="name" style="font-size: 2.5rem;">¡Te esperamos!</p>
+        <div style="font-size: 2rem; margin-top: 10px;">🎂</div>
+    </section>
+</div>
+
+<script>
+    let yaIniciado = false;
+    function abrir() {
+        if (yaIniciado) return;
+        yaIniciado = true;
+        const audio = document.getElementById('musica');
+        audio.play().catch(e => console.log("Audio requiere interacción"));
+        document.getElementById('pantalla-bienvenida').style.display = 'none';
+        document.getElementById('contenido-invitacion').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+
+    const fecha = new Date("June 13, 2026 15:00:00").getTime();
+    setInterval(function() {
+        const ahora = new Date().getTime();
+        const d = fecha - ahora;
+        const dias = Math.floor(d / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        
+        if(d > 0) {
+            document.getElementById("timer").innerHTML = dias + " DÍAS Y " + horas + " HS";
+        } else {
+            document.getElementById("timer").innerHTML = "¡ES HOY!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
